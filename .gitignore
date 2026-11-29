@@ -1,10 +1,18 @@
-
-venv/
+# Python
 __pycache__/
-*.py[cod]
+*.pyc
+venv/
+.venv/
+
+# Test and coverage output
 .pytest_cache/
 .coverage
 htmlcov/
-*.db
-*.sqlite3
-.env
+
+# Files the app creates while running (user data, not source code)
+campus_events.db
+notifications.log
+
+# Editor files
+.vscode/
+.idea/

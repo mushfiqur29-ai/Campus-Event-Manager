@@ -1,37 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Events{% endblock %}{% block breadcrumb %}Events{% endblock %}
 {% block content %}
-<h1>Events</h1>
-<form method="post">
-  <label for="kind">Type</label>
-  <select id="kind" name="kind">
-    {% for kind in kinds %}<option value="{{ kind }}">{{ kind|capitalize }}</option>{% endfor %}
-  </select>
-  <label for="title">Title</label>
-  <input id="title" name="title" type="text">
-  <label for="event_date">Date</label>
-  <input id="event_date" name="event_date" type="text" placeholder="YYYY-MM-DD">
-  <label for="capacity">Capacity (optional)</label>
-  <input id="capacity" name="capacity" type="text" size="4">
-  <label for="base_fee">Fee in Tk (optional)</label>
-  <input id="base_fee" name="base_fee" type="text" size="6">
-  <button id="add-event" type="submit">Create event</button>
-</form>
-
-{% if events %}
-<table>
-  <tr><th>ID</th><th>Title</th><th>Type</th><th>Date</th><th>Capacity</th><th>Fee (Tk)</th></tr>
-  {% for event in events %}
-  <tr>
-    <td>{{ event.id }}</td>
-    <td>{{ event.title }}</td>
-    <td>{{ event.kind }}</td>
-    <td>{{ event.event_date }}</td>
-    <td>{{ event.capacity }}</td>
-    <td>{{ "%.2f"|format(event.base_fee) }}</td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>No events yet.</p>
-{% endif %}
+<div class="page-heading"><div><div class="eyebrow">PLAN SOMETHING GREAT</div><h1>Events</h1><p class="page-subtitle">Create and keep track of what's happening on campus.</p></div><a class="button button-secondary" href="#event-form">＋ Create event</a></div>
+<div class="content-panel form-panel" id="event-form"><div class="panel-heading"><div><h2>Create a new event</h2><p>Set up the details for your next campus activity.</p></div><span class="panel-icon icon-violet">▣</span></div>
+<form method="post" class="form-grid three-col"><div class="field"><label for="title">Event title</label><input id="title" name="title" type="text" placeholder="e.g. Python Workshop" required></div><div class="field"><label for="kind">Event type</label><select id="kind" name="kind">{% for kind in kinds %}<option value="{{ kind }}">{{ kind|capitalize }}</option>{% endfor %}</select></div><div class="field"><label for="event_date">Event date</label><input id="event_date" name="event_date" type="text" placeholder="YYYY-MM-DD" required></div><div class="field"><label for="capacity">Capacity <span class="optional">(optional)</span></label><input id="capacity" name="capacity" type="number" min="1" placeholder="e.g. 100"></div><div class="field"><label for="base_fee">Fee in Tk <span class="optional">(optional)</span></label><input id="base_fee" name="base_fee" type="number" min="0" step="0.01" placeholder="e.g. 200"></div><div class="form-actions align-end"><button class="button button-primary" id="add-event" type="submit">Create event <span>→</span></button></div></form></div>
+<div class="section-heading table-heading"><div><h2>All events</h2><p>{% if events %}{{ events|length }} event(s) in your workspace{% else %}Your upcoming activities will appear here.{% endif %}</p></div><input class="table-search" type="search" placeholder="Search events…" data-table-search="eventsTable" aria-label="Search events"></div>
+<div class="content-panel table-panel">{% if events %}<div class="table-scroll"><table id="eventsTable"><thead><tr><th>EVENT</th><th>TYPE</th><th>DATE</th><th>CAPACITY</th><th>ENTRY FEE</th></tr></thead><tbody>{% for event in events %}<tr><td><div class="event-cell"><span class="event-mini-icon">✦</span><strong>{{ event.title }}</strong></div></td><td><span class="pill pill-blue">{{ event.kind|capitalize }}</span></td><td>{{ event.event_date }}</td><td>{{ event.capacity }}</td><td class="amount">৳ {{ "%.2f"|format(event.base_fee) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">▣</span><h3>No events created</h3><p>Create your first event to get started.</p></div>{% endif %}</div>
 {% endblock %}

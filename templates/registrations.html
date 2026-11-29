@@ -1,38 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Registrations{% endblock %}{% block breadcrumb %}Registrations{% endblock %}
 {% block content %}
-<h1>Registrations</h1>
-<form method="post">
-  <label for="student_id">Student</label>
-  <select id="student_id" name="student_id">
-    {% for student in students %}<option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>{% endfor %}
-  </select>
-  <label for="event_id">Event</label>
-  <select id="event_id" name="event_id">
-    {% for event in events %}<option value="{{ event.id }}">{{ event.title }} ({{ event.event_date }})</option>{% endfor %}
-  </select>
-  <button id="register" type="submit">Register</button>
-</form>
-
-{% if registrations %}
-<table>
-  <tr><th>Student</th><th>Event</th><th>Fee paid (Tk)</th><th>Registered on</th><th></th></tr>
-  {% for item in registrations %}
-  <tr>
-    <td>{{ item.student_name }}</td>
-    <td>{{ item.event_title }}</td>
-    <td>{{ "%.2f"|format(item.fee_paid) }}</td>
-    <td>{{ item.registered_on }}</td>
-    <td>
-      <form method="post" action="{{ url_for('cancel_registration') }}" style="margin:0; padding:0;">
-        <input type="hidden" name="student_id" value="{{ item.student_id }}">
-        <input type="hidden" name="event_id" value="{{ item.event_id }}">
-        <button type="submit">Cancel</button>
-      </form>
-    </td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>No registrations yet.</p>
-{% endif %}
+<div class="page-heading"><div><div class="eyebrow">ATTENDEE MANAGEMENT</div><h1>Registrations</h1><p class="page-subtitle">Connect students with events and manage attendance sign-ups.</p></div></div>
+<div class="content-panel form-panel"><div class="panel-heading"><div><h2>Register a student</h2><p>Select a student and the event they want to attend.</p></div><span class="panel-icon icon-orange">☷</span></div>
+{% if students and events %}<form method="post" class="form-grid two-col"><div class="field"><label for="student_id">Select student</label><select id="student_id" name="student_id">{% for student in students %}<option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>{% endfor %}</select></div><div class="field"><label for="event_id">Select event</label><select id="event_id" name="event_id">{% for event in events %}<option value="{{ event.id }}">{{ event.title }} ({{ event.event_date }})</option>{% endfor %}</select></div><div class="form-actions"><button class="button button-primary" id="register" type="submit">Complete registration <span>→</span></button><span class="form-hint">Member discounts are applied automatically.</span></div></form>{% else %}<div class="inline-notice">Add at least one student and one event before creating a registration. <a href="{{ url_for('students') }}">Add students</a> · <a href="{{ url_for('events') }}">Create events</a></div>{% endif %}</div>
+<div class="section-heading table-heading"><div><h2>Registration activity</h2><p>{% if registrations %}{{ registrations|length }} active registration(s){% else %}All current event sign-ups appear here.{% endif %}</p></div><input class="table-search" type="search" placeholder="Search registrations…" data-table-search="registrationsTable" aria-label="Search registrations"></div>
+<div class="content-panel table-panel">{% if registrations %}<div class="table-scroll"><table id="registrationsTable"><thead><tr><th>STUDENT</th><th>EVENT</th><th>FEE PAID</th><th>REGISTERED ON</th><th>ACTION</th></tr></thead><tbody>{% for item in registrations %}<tr><td><strong>{{ item.student_name }}</strong></td><td>{{ item.event_title }}</td><td class="amount">৳ {{ "%.2f"|format(item.fee_paid) }}</td><td>{{ item.registered_on }}</td><td><form method="post" action="{{ url_for('cancel_registration') }}" class="inline-form"><input type="hidden" name="student_id" value="{{ item.student_id }}"><input type="hidden" name="event_id" value="{{ item.event_id }}"><button class="button button-danger button-small" type="submit" data-confirm="Cancel this registration?">Cancel</button></form></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">☷</span><h3>No registrations yet</h3><p>Once a student registers for an event, it will show up here.</p></div>{% endif %}</div>
 {% endblock %}

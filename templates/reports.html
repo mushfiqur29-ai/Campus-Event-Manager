@@ -1,28 +1,7 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Reports{% endblock %}{% block breadcrumb %}Reports{% endblock %}
 {% block content %}
-<h1>Reports</h1>
-<p id="totals">
-  Events: {{ totals.events }} |
-  Registrations: {{ totals.registrations }} |
-  Money collected: {{ "%.2f"|format(totals.revenue) }} Tk
-</p>
-
-{% if rows %}
-<table>
-  <tr><th>Event</th><th>Type</th><th>Date</th><th>Capacity</th><th>Registered</th><th>Seats left</th><th>Revenue (Tk)</th></tr>
-  {% for row in rows %}
-  <tr>
-    <td>{{ row.title }}</td>
-    <td>{{ row.kind }}</td>
-    <td>{{ row.event_date }}</td>
-    <td>{{ row.capacity }}</td>
-    <td>{{ row.registered }}</td>
-    <td>{{ row.seats_left }}</td>
-    <td>{{ "%.2f"|format(row.revenue) }}</td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>No events yet, so there is nothing to report.</p>
-{% endif %}
+<div class="page-heading"><div><div class="eyebrow">YOUR EVENT PERFORMANCE</div><h1>Reports & insights</h1><p class="page-subtitle">A clear overview of event activity and collected revenue.</p></div></div>
+<div class="stats-grid"><div class="stat-card"><div class="stat-top"><span>Total events</span><span class="stat-icon icon-violet">▣</span></div><div class="stat-value">{{ totals.events }}</div><div class="stat-caption">Events created</div></div><div class="stat-card"><div class="stat-top"><span>Registrations</span><span class="stat-icon icon-blue">☷</span></div><div class="stat-value">{{ totals.registrations }}</div><div class="stat-caption">Successful sign-ups</div></div><div class="stat-card"><div class="stat-top"><span>Money collected</span><span class="stat-icon icon-green">৳</span></div><div class="stat-value">৳ {{ "%.2f"|format(totals.revenue) }}</div><div class="stat-caption">Total registration revenue</div></div></div>
+<div class="section-heading table-heading"><div><h2>Event breakdown</h2><p>Capacity, registrations and revenue for each event.</p></div><input class="table-search" type="search" placeholder="Search reports…" data-table-search="reportsTable" aria-label="Search reports"></div>
+<div class="content-panel table-panel">{% if rows %}<div class="table-scroll"><table id="reportsTable"><thead><tr><th>EVENT</th><th>TYPE</th><th>DATE</th><th>CAPACITY</th><th>REGISTERED</th><th>SEATS LEFT</th><th>REVENUE</th></tr></thead><tbody>{% for row in rows %}<tr><td><strong>{{ row.title }}</strong></td><td><span class="pill pill-blue">{{ row.kind|capitalize }}</span></td><td>{{ row.event_date }}</td><td>{{ row.capacity }}</td><td>{{ row.registered }}</td><td><span class="pill {% if row.seats_left == 0 %}pill-warning{% else %}pill-success{% endif %}">{{ row.seats_left }}</span></td><td class="amount">৳ {{ "%.2f"|format(row.revenue) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">▥</span><h3>Nothing to report yet</h3><p>Create an event and start accepting registrations to see your insights.</p><a class="button button-primary" href="{{ url_for('events') }}">Create an event</a></div>{% endif %}</div>
 {% endblock %}

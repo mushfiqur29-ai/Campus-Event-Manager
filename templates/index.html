@@ -1,12 +1,15 @@
 {% extends "base.html" %}
+{% block title %}Overview{% endblock %}{% block breadcrumb %}Overview{% endblock %}
 {% block content %}
-<h1>Campus Event Manager</h1>
-<p>Manage students, create events, register students and see simple reports.</p>
-<ol>
-  <li><a href="{{ url_for('students') }}">Students</a> - add and list students</li>
-  <li><a href="{{ url_for('events') }}">Events</a> - create seminars, workshops and concerts</li>
-  <li><a href="{{ url_for('registrations') }}">Registrations</a> - register or cancel (discounts are automatic)</li>
-  <li><a href="{{ url_for('reports') }}">Reports</a> - seats, registrations and money collected</li>
-  <li><a href="{{ url_for('notifications') }}">Notifications</a> - messages the system has sent</li>
-</ol>
+<div class="page-heading"><div><div class="eyebrow">YOUR CAMPUS, CONNECTED</div><h1>Good day, Admin <span class="wave">✦</span></h1><p class="page-subtitle">Here's your workspace. Everything you need to run great campus events.</p></div><a class="button button-primary" href="{{ url_for('events') }}"><span>＋</span> Create an event</a></div>
+<div class="welcome-banner"><div class="welcome-copy"><span class="banner-kicker">CAMPUS EVENT MANAGER</span><h2>Make every campus event<br>an experience to remember.</h2><p>Organise your community, manage registrations and keep every detail in one place.</p><a class="banner-link" href="{{ url_for('events') }}">Explore events <span>→</span></a></div><div class="banner-art" aria-hidden="true"><div class="art-circle circle-one"></div><div class="art-circle circle-two"></div><div class="art-ticket"><span>✦</span><strong>YOUR<br>EVENT</strong><small>MAKE IT HAPPEN</small></div><div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div></div></div>
+<div class="section-heading"><div><h2>Workspace shortcuts</h2><p>Jump into the tools you use every day.</p></div></div>
+<div class="shortcut-grid">
+  <a class="shortcut-card" href="{{ url_for('students') }}"><span class="shortcut-icon icon-blue">♙</span><span class="shortcut-arrow">↗</span><h3>Students</h3><p>Add students, manage your campus community and membership status.</p><span class="card-action">Manage students <b>→</b></span></a>
+  <a class="shortcut-card" href="{{ url_for('events') }}"><span class="shortcut-icon icon-violet">▣</span><span class="shortcut-arrow">↗</span><h3>Events</h3><p>Create workshops, seminars and concerts with capacity and fees.</p><span class="card-action">Manage events <b>→</b></span></a>
+  <a class="shortcut-card" href="{{ url_for('registrations') }}"><span class="shortcut-icon icon-orange">☷</span><span class="shortcut-arrow">↗</span><h3>Registrations</h3><p>Register students, apply automatic discounts and track sign-ups.</p><span class="card-action">View registrations <b>→</b></span></a>
+  <a class="shortcut-card" href="{{ url_for('reports') }}"><span class="shortcut-icon icon-green">▥</span><span class="shortcut-arrow">↗</span><h3>Reports & insights</h3><p>Review event capacity, registrations, seats left and revenue.</p><span class="card-action">View reports <b>→</b></span></a>
+  <a class="shortcut-card" href="{{ url_for('notifications') }}"><span class="shortcut-icon icon-pink">♧</span><span class="shortcut-arrow">↗</span><h3>Notifications</h3><p>See the messages sent by your event management system.</p><span class="card-action">View notifications <b>→</b></span></a>
+</div>
+<div class="tip-strip"><span>✧</span><div><strong>A little tip</strong><p>Start by adding your students, then create an event and open registrations.</p></div></div>
 {% endblock %}

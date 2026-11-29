@@ -1,28 +1,8 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Students{% endblock %}{% block breadcrumb %}Students{% endblock %}
 {% block content %}
-<h1>Students</h1>
-<form method="post">
-  <label for="name">Name</label>
-  <input id="name" name="name" type="text">
-  <label for="email">Email</label>
-  <input id="email" name="email" type="text">
-  <label><input id="is_member" name="is_member" type="checkbox"> Club member (20% discount)</label>
-  <button id="add-student" type="submit">Add student</button>
-</form>
-
-{% if students %}
-<table>
-  <tr><th>ID</th><th>Name</th><th>Email</th><th>Club member</th></tr>
-  {% for student in students %}
-  <tr>
-    <td>{{ student.id }}</td>
-    <td>{{ student.name }}</td>
-    <td>{{ student.email }}</td>
-    <td>{{ "Yes" if student.is_member else "No" }}</td>
-  </tr>
-  {% endfor %}
-</table>
-{% else %}
-<p>No students yet.</p>
-{% endif %}
+<div class="page-heading"><div><div class="eyebrow">COMMUNITY DIRECTORY</div><h1>Students</h1><p class="page-subtitle">Build and manage your campus community.</p></div><a class="button button-secondary" href="#student-form">＋ Add student</a></div>
+<div class="content-panel form-panel" id="student-form"><div class="panel-heading"><div><h2>Add a student</h2><p>Enter the student's details below.</p></div><span class="panel-icon icon-blue">♙</span></div>
+<form method="post" class="form-grid"><div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" placeholder="e.g. Asha Rahman" required></div><div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="name@university.edu" required></div><label class="checkbox-field"><input id="is_member" name="is_member" type="checkbox"><span class="custom-check"></span><span><strong>Club member</strong><small>Eligible for a 20% event discount</small></span></label><div class="form-actions"><button class="button button-primary" id="add-student" type="submit">Add student <span>→</span></button></div></form></div>
+<div class="section-heading table-heading"><div><h2>Student directory</h2><p>{% if students %}{{ students|length }} student record(s){% else %}Your registered students will appear here.{% endif %}</p></div><div class="table-tools"><input class="table-search" type="search" placeholder="Search students…" data-table-search="studentsTable" aria-label="Search students"></div></div>
+<div class="content-panel table-panel">{% if students %}<div class="table-scroll"><table id="studentsTable"><thead><tr><th>STUDENT</th><th>EMAIL ADDRESS</th><th>MEMBERSHIP</th><th>ID</th></tr></thead><tbody>{% for student in students %}<tr><td><div class="person-cell"><span class="person-avatar">{{ student.name[:1]|upper }}</span><strong>{{ student.name }}</strong></div></td><td>{{ student.email }}</td><td>{% if student.is_member %}<span class="pill pill-success">● Club member</span>{% else %}<span class="pill pill-neutral">Regular</span>{% endif %}</td><td><span class="id-text">#{{ student.id }}</span></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">♙</span><h3>No students yet</h3><p>Add your first student using the form above.</p></div>{% endif %}</div>
 {% endblock %}

@@ -1,11 +1,5 @@
-{% extends "base.html" %}
+{% extends "base.html" %}{% block title %}Notifications{% endblock %}{% block breadcrumb %}Notifications{% endblock %}
 {% block content %}
-<h1>Notifications</h1>
-{% if lines %}
-<ul>
-  {% for line in lines %}<li>{{ line }}</li>{% endfor %}
-</ul>
-{% else %}
-<p>No notifications have been sent yet.</p>
-{% endif %}
+<div class="page-heading"><div><div class="eyebrow">SYSTEM ACTIVITY</div><h1>Notifications</h1><p class="page-subtitle">A record of messages sent by your campus event system.</p></div><span class="panel-icon icon-pink heading-icon">♧</span></div>
+<div class="content-panel table-panel notification-panel">{% if lines %}<div class="activity-list">{% for line in lines %}<div class="activity-item"><span class="activity-icon">✉</span><div class="activity-content"><strong>Notification sent</strong><p>{{ line }}</p></div><span class="activity-dot"></span></div>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon">♧</span><h3>You're all caught up</h3><p>No notifications have been sent yet. Registration messages will appear here.</p></div>{% endif %}</div>
 {% endblock %}
