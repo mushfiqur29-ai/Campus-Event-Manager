@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Registrations</h1>
+<form method="post">
+  <label for="student_id">Student</label>
+  <select id="student_id" name="student_id">
+    {% for student in students %}<option value="{{ student.id }}">{{ student.name }} ({{ student.email }})</option>{% endfor %}
+  </select>
+  <label for="event_id">Event</label>
+  <select id="event_id" name="event_id">
+    {% for event in events %}<option value="{{ event.id }}">{{ event.title }} ({{ event.event_date }})</option>{% endfor %}
+  </select>
+  <button id="register" type="submit">Register</button>
+</form>
+
+{% if registrations %}
+<table>
+  <tr><th>Student</th><th>Event</th><th>Fee paid (Tk)</th><th>Registered on</th><th></th></tr>
+  {% for item in registrations %}
+  <tr>
+    <td>{{ item.student_name }}</td>
+    <td>{{ item.event_title }}</td>
+    <td>{{ "%.2f"|format(item.fee_paid) }}</td>
+    <td>{{ item.registered_on }}</td>
+    <td>
+      <form method="post" action="{{ url_for('cancel_registration') }}" style="margin:0; padding:0;">
+        <input type="hidden" name="student_id" value="{{ item.student_id }}">
+        <input type="hidden" name="event_id" value="{{ item.event_id }}">
+        <button type="submit">Cancel</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No registrations yet.</p>
+{% endif %}
+{% endblock %}

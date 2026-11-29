@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Campus Event Manager</h1>
+<p>Manage students, create events, register students and see simple reports.</p>
+<ol>
+  <li><a href="{{ url_for('students') }}">Students</a> - add and list students</li>
+  <li><a href="{{ url_for('events') }}">Events</a> - create seminars, workshops and concerts</li>
+  <li><a href="{{ url_for('registrations') }}">Registrations</a> - register or cancel (discounts are automatic)</li>
+  <li><a href="{{ url_for('reports') }}">Reports</a> - seats, registrations and money collected</li>
+  <li><a href="{{ url_for('notifications') }}">Notifications</a> - messages the system has sent</li>
+</ol>
+{% endblock %}

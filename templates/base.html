@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Campus Event Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 900px; margin: 20px auto; padding: 0 12px; }
+    nav a { margin-right: 14px; }
+    form { background: #f3f3f3; padding: 12px; margin-bottom: 16px; }
+    form label, form input, form select { margin-right: 8px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #bbb; padding: 6px; text-align: left; }
+    .message { padding: 8px; margin: 10px 0; }
+    .success { background: #d9f2d9; }
+    .error { background: #f8d7d7; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('students') }}">Students</a>
+    <a href="{{ url_for('events') }}">Events</a>
+    <a href="{{ url_for('registrations') }}">Registrations</a>
+    <a href="{{ url_for('reports') }}">Reports</a>
+    <a href="{{ url_for('notifications') }}">Notifications</a>
+  </nav>
+
+  {# Messages such as "Student added." or an error text appear here #}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, text in messages %}
+      <div class="message {{ category }}">{{ text }}</div>
+    {% endfor %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</body>
+</html>

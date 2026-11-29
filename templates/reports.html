@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Reports</h1>
+<p id="totals">
+  Events: {{ totals.events }} |
+  Registrations: {{ totals.registrations }} |
+  Money collected: {{ "%.2f"|format(totals.revenue) }} Tk
+</p>
+
+{% if rows %}
+<table>
+  <tr><th>Event</th><th>Type</th><th>Date</th><th>Capacity</th><th>Registered</th><th>Seats left</th><th>Revenue (Tk)</th></tr>
+  {% for row in rows %}
+  <tr>
+    <td>{{ row.title }}</td>
+    <td>{{ row.kind }}</td>
+    <td>{{ row.event_date }}</td>
+    <td>{{ row.capacity }}</td>
+    <td>{{ row.registered }}</td>
+    <td>{{ row.seats_left }}</td>
+    <td>{{ "%.2f"|format(row.revenue) }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>No events yet, so there is nothing to report.</p>
+{% endif %}
+{% endblock %}

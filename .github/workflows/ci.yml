@@ -1,0 +1,24 @@
+# Continuous Integration: GitHub runs our tests automatically on every push and pull request.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest   # this machine already has Chrome installed, so Selenium works
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Run all tests and show coverage
+        run: pytest --cov=. --cov-report=term-missing
